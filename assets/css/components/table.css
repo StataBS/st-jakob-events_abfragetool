@@ -130,23 +130,23 @@
 
     /* Column widths (desktop only) */
     .table__col--name {
-      width: 30%; /* 0–30% */
+      width: 31%; /* 0–31% */
     }
 
-    .table__col--start {
-      width: 10%; /* 30–40% */
+    .table__col--beginn {
+      width: 9%; /* 31–40% */
     }
 
     .table__col--ende {
-      width: 10%; /* 40–50% */
+      width: 9%; /* 40–49% */
     }
 
-    .table__col--ort {
-      width: 20%; /* 50–70% */
+    .table__col--standort {
+      width: 20%; /* 49–69% */
     }
 
     .table__col--bemerkung {
-      width: 30%; /* 70–100% */
+      width: 31%; /* 69–100% */
     }
 
     .table__col--hidden {
