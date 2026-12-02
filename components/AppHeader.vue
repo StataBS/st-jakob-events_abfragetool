@@ -18,7 +18,7 @@ const emit = defineEmits<{
 }>()
 
 const link =
-    'https://www.bs.ch/jsd/polizei/unsere-hauptabteilungen/verkehr/bikantonale-geschaeftsstelle-eventverkehr-st-jakob'
+    'https://www.bs.ch/jsd/polizei/fuer-ihre-sicherheit/im-verkehr/im-strassenverkehr/bikantonale-geschaeftsstelle-eventverkehr-st-jakob'
 
 const selectedDate = computed({
   get: () => props.modelValue,
@@ -58,6 +58,26 @@ const canGoPrev = computed(() => {
   return selectedYear.value > MIN_YEAR
 })
 
+const isHeaderVisible = ref(true)
+let lastScrollY = 0
+let ticking = false
+
+function onScroll() {
+  if (ticking) return
+  ticking = true
+  window.requestAnimationFrame(() => {
+    const currentScrollY = window.scrollY
+    if (currentScrollY <= 0) isHeaderVisible.value = true
+    else if (currentScrollY > lastScrollY && currentScrollY > 300) isHeaderVisible.value = false
+    else if (currentScrollY < lastScrollY) isHeaderVisible.value = true
+    lastScrollY = currentScrollY
+    ticking = false
+  })
+}
+
+onMounted(() => window.addEventListener('scroll', onScroll, { passive: true }))
+onUnmounted(() => window.removeEventListener('scroll', onScroll))
+
 const shiftBy = (direction: -1 | 1) => {
   if (direction === -1 && !canGoPrev.value) return
   if (props.viewMode === 'jahr') emit('shift', direction)
@@ -67,11 +87,14 @@ const shiftBy = (direction: -1 | 1) => {
 </script>
 
 <template>
-  <header>
+  <div
+      class="sticky-header border-b border-gray-400 bg-white"
+      :class="{ 'sticky-header--hidden': !isHeaderVisible }"
+  >
     <div class="page-header">
-      <div class="flex items-center flex-nowrap min-w-0 gap-30 lg:gap-60">
-        <BSLogo :href="link" />
-        <a :href="link" target="_blank" rel="noopener" class="flex items-baseline shrink-0">
+      <div class="flex flex-col items-start gap-10 min-w-0 md:flex-row md:items-center md:flex-nowrap md:gap-30 lg:gap-60">
+        <BSLogo href="https://www.bs.ch" />
+        <a href="https://www.baselland.ch" target="_blank" rel="noopener" aria-label="Logo - Kanton Basel-Landschaft" class="flex items-baseline shrink-0">
           <img
               src="/icons/BL-logo.svg"
               alt="BL Logo"
@@ -79,15 +102,24 @@ const shiftBy = (direction: -1 | 1) => {
           />
         </a>
       </div>
+      <a :href="link" target="_blank" rel="noopener" class="button is-sm is-link ml-auto shrink-0">
+        Über uns
+      </a>
     </div>
+  </div>
 
-    <section class="bg-green-100">
-      <div class="container py-30 lg:py-50">
-        <h1 class="header-title text-green-600 mb-20">
-          Veranstaltungen im Raum St. Jakob
+  <header>
+    <section class="bg-white pt-30 lg:pt-50">
+      <div class="container">
+        <h1 class="text-2xl md:text-5xl font-bold text-green-600 mb-30 lg:mb-40">
+          Veranstaltungen im <span class="whitespace-nowrap">Raum St. Jakob</span>
         </h1>
+      </div>
+    </section>
 
-        <div class="mt-15">
+    <section class="bg-green-100 border-t-2 border-green-600">
+      <div class="container py-30 lg:pb-50">
+        <div>
           <div class="flex flex-wrap items-center gap-20">
             <div class="flex items-center gap-5 shrink-0">
               <button

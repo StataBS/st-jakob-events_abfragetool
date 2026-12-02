@@ -1,6 +1,25 @@
 :root {
   --page-header-height: 70px;
 }
+
+.sticky-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  transition: transform 0.3s ease-in-out;
+}
+
+.sticky-header--hidden {
+  transform: translateY(-100%);
+}
+
+@media (width < 768px) {
+  .sticky-header .page-header {
+    height: auto;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+}
 @layer components {
   .header-title {
     @apply text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-bold;
