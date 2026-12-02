@@ -8,12 +8,6 @@ RUN npm install -g bun@1.4.4
 WORKDIR /app
 ENV NODE_OPTIONS=--max-old-space-size=8192
 
-# Optional: needed when Nuxt extends private github: layers (e.g. DCC-BS/nuxt-layers)
-ARG GITHUB_TOKEN
-RUN if [ -n "$GITHUB_TOKEN" ]; then \
-      git config --global url."https://x-access-token:${GITHUB_TOKEN}@github.com/".insteadOf "https://github.com/"; \
-    fi
-
 COPY package.json bun.lock ./
 RUN bun install --ci
 
