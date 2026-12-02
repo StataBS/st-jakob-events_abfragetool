@@ -83,6 +83,11 @@ const infoTexts = computed<string[]>(() => {
   return Array.from(set)
 })
 
+const extrazugTexts = computed<string[]>(() => {
+  const set = new Set((events.value || []).map((e:any) => (e.extrazug_text_html || '').trim()).filter(Boolean))
+  return Array.from(set)
+})
+
 // transport + recommendation
 const activeTransport = ref<'Velo'|'Bus'|'Tram'|'Zug'|'Auto'|'Barrierefrei'>('Velo')
 const anreiseItem = computed(() => {
@@ -149,6 +154,7 @@ function onSwitch(to: 'tag'|'woche'|'jahr') {
 
     <WarningBox :names="warningNames" />
     <InfoBox :htmlBlocks="infoTexts" />
+    <InfoBox :htmlBlocks="extrazugTexts" title="Extrazug" icon-mask="/icons/train.svg" />
     <TimedInfoBox :items="timedInfosForDay" />
 
     <h2 class="section-title mt-40 mb-20">Anreiseempfehlungen</h2>

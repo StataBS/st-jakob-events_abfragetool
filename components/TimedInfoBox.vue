@@ -35,6 +35,9 @@ const uniqueHtml = computed(() =>
       title="Information"
       :title-addon="ranges.length ? ranges.join(', ') : null"
   >
+    <template #icon>
+      <MaskIcon src="/icons/clock.svg" class="w-full h-full" />
+    </template>
     <div class="space-y-4">
       <div v-for="(html, i) in uniqueHtml" :key="i" v-html="html" />
     </div>

@@ -2,8 +2,12 @@
 const props = withDefaults(defineProps<{
   /** Array of HTML strings */
   htmlBlocks?: string[]
+  title?: string
+  iconMask?: string | null
 }>(), {
   htmlBlocks: () => [],
+  title: 'Information',
+  iconMask: null,
 })
 
 const uniqueHtml = computed(() =>
@@ -17,8 +21,11 @@ const uniqueHtml = computed(() =>
   <Box
       v-if="uniqueHtml.length"
       variant="info"
-      title="Information"
+      :title="title"
   >
+    <template v-if="iconMask" #icon>
+      <MaskIcon :src="iconMask" class="w-full h-full" />
+    </template>
     <div class="space-y-4">
       <div v-for="(html, i) in uniqueHtml" :key="i" v-html="html" />
     </div>
