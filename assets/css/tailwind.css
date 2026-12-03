@@ -1,4 +1,7 @@
 @import "tailwindcss";
+@source "../../node_modules/.c12";
+@source "../../../data-visuals";
+@source "../../../nuxt/data-visuals";
 
 @import './brand-colors.css';
 @import './components/page.css';
@@ -333,4 +336,14 @@ body {
   .comma-list > li {
     @apply not-last:after:content-[',_'] not-last:after:whitespace-pre inline-block;
   }
+}
+
+.bs-chart-tooltip .bs-chart-tooltip__value .bs-chart-tooltip__unit {
+  font-weight: inherit;
+}
+
+.bs-chart > table.sr-only {
+  position: fixed;
+  top: 0;
+  left: 0;
 }

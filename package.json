@@ -12,6 +12,7 @@
     "dev": "nuxt dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
+    "data:download": "node scripts/download-indikatoren-data.mjs",
     "postinstall": "nuxt prepare"
   },
   "overrides": {
@@ -48,6 +49,7 @@
     "@vue/compiler-sfc": "3.5.47",
     "baseline-browser-mapping": "^2.11.12",
     "caniuse-lite": "^1.0.30001809",
+    "d3": "^7.9.0",
     "d3-array": "^3.2.4",
     "d3-fetch": "3.0.2",
     "d3-scale": "4.0.3",

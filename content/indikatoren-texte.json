@@ -1,0 +1,42 @@
+[
+  {
+    "id": "indikatoren.lead",
+    "hinweis": "Lead unter dem Seitentitel",
+    "text": "Kennzahlen zu den Veranstaltungen im Raum St. Jakob: wie viele Events stattfinden, an wie vielen Tagen mit grossem Publikum zu rechnen ist und wie sich das auf Verkehr und Mobilität auswirkt."
+  },
+  {
+    "id": "indikatoren.events_pro_jahr.text",
+    "hinweis": "Text neben «Wie viele Events finden im Raum St. Jakob statt?»",
+    "text": "Die meisten erfassten Events finden in der St. Jakobshalle statt, gefolgt vom St. Jakob-Park und der St. Jakob-Arena."
+  },
+  {
+    "id": "indikatoren.anteil_tage.text",
+    "hinweis": "Text neben «Wie hoch ist der Anteil der Tage mit Events im Raum St. Jakob pro Monat?»",
+    "text": "Der Anteil zeigt, an wie vielen Tagen eines Monats im Raum St. Jakob mindestens ein Event stattfindet. Über das Auswahlfeld lässt sich ein einzelner Standort anzeigen."
+  },
+  {
+    "id": "indikatoren.besucher.text",
+    "hinweis": "Text neben «An wie vielen Tagen im Jahr ist eine grosse Besucherzahl im Raum St. Jakob zu erwarten?»",
+    "text": "Pro Tag wird die erwartete Besucherzahl aller Events im Raum St. Jakob in eine von drei Kategorien eingeteilt. Tage ohne Angabe sind als «unbekannt» ausgewiesen."
+  },
+  {
+    "id": "indikatoren.sperrungen.text",
+    "hinweis": "Text neben «An wie vielen Tagen pro Monat wird der Raum St. Jakob gesperrt?»",
+    "text": "Gezählt werden die Tage, an denen die Kreuzung im Raum St. Jakob für den motorisierten Individualverkehr zeitweise verkehrspolizeilich gesperrt wird."
+  },
+  {
+    "id": "indikatoren.ticketintegration.text",
+    "hinweis": "Text neben «Wie gross ist der Anteil der Events im Raum St. Jakob mit einer TNW-Ticketintegration?»",
+    "text": "Bei Events im St. Jakob-Park ist die TNW-Ticketintegration zwingend. Bei Events an anderen Standorten ist diese optional."
+  },
+  {
+    "id": "indikatoren.extrazug.text",
+    "hinweis": "Text neben «Bei wie vielen Veranstaltungen fährt ein Extrazug?»",
+    "text": "Bei grösseren Veranstaltungen werden zum Teil Extrazüge eingesetzt. Gezählt werden die Events, zu denen die SBB zusätzliche Züge anbietet."
+  },
+  {
+    "id": "indikatoren.fussgaenger.text",
+    "hinweis": "Text neben «Wie viele Fussgänger queren die Brücke über die Brüglingerstrasse bei Grossevent?»",
+    "text": "Dargestellt ist die durchschnittliche Anzahl Personen pro Tag, welche die Brücke über die Brüglingerstrasse queren, getrennt nach Tagen mit und ohne Grossevent (erwartete Besucherzahl ab 15'000). Die Zählung läuft seit September 2025."
+  }
+]

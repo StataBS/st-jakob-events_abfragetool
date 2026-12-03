@@ -1,6 +1,22 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+import { existsSync } from 'node:fs'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { defineNuxtConfig } from 'nuxt/config'
 import designSystemPlugin from '@kanton-basel-stadt/designsystem/vite'
+
+const __dirname = dirname(fileURLToPath(import.meta.url))
+const localDataVisuals = [
+  join(__dirname, '../data-visuals'),
+  join(__dirname, '../nuxt/data-visuals'),
+].find(dir => existsSync(join(dir, 'nuxt.config.ts')))
+const dataVisualsLayer = localDataVisuals ?? [
+  'github:osaeedi/data-visuals#main',
+  {
+    install: true,
+    auth: process.env.LAYER_GITHUB_TOKEN,
+  },
+]
 
 const allPlugins = designSystemPlugin({
   iconOptions: {
@@ -11,12 +27,23 @@ const designSystemPlugins = (Array.isArray(allPlugins) ? allPlugins : [allPlugin
   .filter((p: any) => p.name !== '@kanton-basel-stadt/designsystem/postcss-tailwind')
 const env = (globalThis as any).process?.env ?? {}
 
+const tailwindEntry = join(__dirname, 'assets/css/tailwind.css')
+const dataVisualsTailwindReference = {
+  name: 'data-visuals-tailwind-reference',
+  enforce: 'pre' as const,
+  transform(code: string, id: string) {
+    if (!id.includes('data-visuals') || !id.includes('type=style')) return
+    return { code: `@reference "${tailwindEntry}";\n${code}`, map: null }
+  },
+}
+
 export default defineNuxtConfig({
   compatibilityDate: '2024-11-01',
   devtools: { enabled: true },
 
   extends: [
     'github:DCC-BS/nuxt-layers/feedback-control',
+    dataVisualsLayer as any,
   ],
 
   modules: [
@@ -26,7 +53,7 @@ export default defineNuxtConfig({
   ],
 
   vite: {
-    plugins: designSystemPlugins as any,
+    plugins: [dataVisualsTailwindReference, ...designSystemPlugins] as any,
   },
 
   app: {

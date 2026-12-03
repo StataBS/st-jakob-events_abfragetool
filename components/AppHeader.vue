@@ -3,7 +3,7 @@ import IconArrowNorthEast from '@kanton-basel-stadt/designsystem/icons/symbol/ar
 import IconCaret from '@kanton-basel-stadt/designsystem/icons/symbol/caret'
 import { parseISO } from '~/composables/useDateUtils'
 
-export type ViewMode = 'tag' | 'woche' | 'jahr'
+export type ViewMode = 'tag' | 'woche' | 'jahr' | 'indikatoren'
 
 const props = defineProps<{
   viewMode: ViewMode
@@ -35,9 +35,15 @@ const switchTargets = computed<{ to: ViewMode; label: string }[]>(() => {
     { to: 'tag', label: 'Tagesansicht' },
     { to: 'woche', label: 'Wochenansicht' },
     { to: 'jahr', label: 'Jahresansicht' },
+    { to: 'indikatoren', label: 'Indikatoren' },
   ]
   return all.filter(t => t.to !== props.viewMode)
 })
+
+function switchTo(to: ViewMode) {
+  if (to === 'indikatoren') navigateTo('/indikatoren')
+  else emit('switchView', to)
+}
 
 const MIN_YEAR = 2025
 
@@ -147,7 +153,7 @@ const shiftBy = (direction: -1 | 1) => {
       <div class="container py-30 lg:pb-50">
         <div>
           <div class="flex flex-wrap items-center gap-20">
-            <div class="flex items-center gap-5 shrink-0">
+            <div v-if="viewMode !== 'indikatoren'" class="flex items-center gap-5 shrink-0">
               <button
                   type="button"
                   class="button is-action is-icon-only shrink-0"
@@ -197,7 +203,7 @@ const shiftBy = (direction: -1 | 1) => {
                   :key="t.to"
                   type="button"
                   class="button is-action has-icon shrink-0 !px-10"
-                  @click="emit('switchView', t.to)"
+                  @click="switchTo(t.to)"
               >
                 {{ t.label }}
                 <span class="arrow-icon">
