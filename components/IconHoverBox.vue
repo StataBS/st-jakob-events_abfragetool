@@ -9,7 +9,7 @@ import {
 import IconSymbolCircleWarning from '@kanton-basel-stadt/designsystem/icons/symbol/circle-warning'
 
 const props = withDefaults(defineProps<{
-  variant?: 'info' | 'warning' | 'besucher'
+  variant?: 'info' | 'warning' | 'besucher' | 'map'
   title: string
   titleAddon?: string | null
   body?: string | null
@@ -39,6 +39,7 @@ const accent = computed(() => {
         text: 'text-red-800',
       }
     case 'besucher':
+    case 'map':
       return {
         triggerHover: 'hover:border-blue-700 focus-visible:outline-blue-700',
         triggerOpen: 'bg-black/5 border-blue-700',
@@ -54,6 +55,8 @@ const accent = computed(() => {
       }
   }
 })
+
+const hasCornerIcon = computed(() => props.variant === 'info' || props.variant === 'warning')
 
 function isTouchLike() {
   if (typeof window === 'undefined') return false
@@ -88,6 +91,11 @@ function onTriggerClick(event: MouseEvent) {
             src="/icons/triangle-warning.svg"
             class="w-20 h-20 text-red-800"
         />
+        <MaskIcon
+            v-else-if="variant === 'map'"
+            src="/icons/map-pin.svg"
+            class="w-20 h-20 text-blue-700"
+        />
         <img
             v-else-if="variant === 'besucher'"
             src="/icons/users-3.svg"
@@ -112,10 +120,10 @@ function onTriggerClick(event: MouseEvent) {
           :avoid-collisions="true"
           :collision-padding="8"
           class="z-50 w-[min(360px,calc(100vw-16px))] rounded-large border p-15 shadow-[0_10px_25px_#BABABA] outline-none"
-          :class="[accent.panel, variant === 'besucher' ? '' : 'pr-50']"
+          :class="[accent.panel, hasCornerIcon ? 'pr-50' : '']"
       >
         <div
-            v-if="variant !== 'besucher'"
+            v-if="hasCornerIcon"
             class="absolute right-10 top-10 flex items-center justify-center w-28 h-28"
             :class="accent.text"
             aria-hidden="true"
@@ -133,7 +141,7 @@ function onTriggerClick(event: MouseEvent) {
 
         <div
             class="flex flex-wrap items-baseline"
-            :class="variant === 'besucher' ? '' : 'mr-20'"
+            :class="hasCornerIcon ? 'mr-20' : ''"
         >
           <strong
               class="text-base mr-[6px]"
@@ -147,6 +155,8 @@ function onTriggerClick(event: MouseEvent) {
         <p v-if="body" class="mb-0 mt-10 text-sm text-gray-900 hyphens-auto">
           {{ body }}
         </p>
+
+        <slot name="content" />
       </HoverCardContent>
     </HoverCardPortal>
   </HoverCardRoot>

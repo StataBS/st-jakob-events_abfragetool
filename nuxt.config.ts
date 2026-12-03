@@ -49,8 +49,15 @@ export default defineNuxtConfig({
     },
   },
 
+  vue: {
+    compilerOptions: {
+      isCustomElement: tag => tag === 'map-bs',
+    },
+  },
+
   runtimeConfig: {
     bsApiKey: '',
+    mapbsApiKey: '',
     feedback: {
       repo: "Feedback_st-jakob-events",
       repoOwner: "DCC-BS",

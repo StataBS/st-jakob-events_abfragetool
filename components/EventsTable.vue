@@ -78,5 +78,13 @@ const enhancedColumns = computed(() =>
         </a>
       </span>
     </template>
+
+    <template #cell-standort="{ value }">
+      <span v-if="value" class="inline-flex items-center gap-5">
+        {{ value }}
+        <StandortMapHover :name="String(value)" />
+      </span>
+      <template v-else>–</template>
+    </template>
   </Table>
 </template>

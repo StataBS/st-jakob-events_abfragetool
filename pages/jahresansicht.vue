@@ -300,9 +300,12 @@ function onSwitch(to: ViewMode) {
 
   <div class="container">
     <div class="mt-40 mb-20">
-      <h2 class="section-title whitespace-nowrap mb-30">
-        {{ yearTitle }}
-      </h2>
+      <div class="flex items-center gap-5 mb-30">
+        <h2 class="section-title whitespace-nowrap">
+          {{ yearTitle }}
+        </h2>
+        <StandortMapHover v-if="selectedStandort" :name="selectedStandort" />
+      </div>
       <div class="max-w-[360px]">
         <DropdownSelect
             v-model="selectedStandort"
