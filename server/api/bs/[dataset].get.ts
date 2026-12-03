@@ -3,6 +3,7 @@ const DATASETS: Record<string, string> = {
   besucher: '100418',
   anreise: '100429',
   info: '100464',
+  indikatoren_texte: '100471',
 }
 
 export default defineEventHandler(async (event) => {

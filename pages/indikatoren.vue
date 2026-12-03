@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import texte from '~/content/indikatoren-texte.json'
 import { buildIndikatoren, type IndikatorenMeta } from '~/utils/indikatoren-charts'
 import { todayISODateString } from '~/composables/useDateUtils'
 
@@ -8,8 +7,12 @@ type ViewMode = 'tag' | 'woche' | 'jahr' | 'indikatoren'
 const router = useRouter()
 const selectedDate = ref(todayISODateString())
 
-const textById = Object.fromEntries(
-  (texte as { id: string; text: string }[]).map(t => [t.id, t.text]),
+const { data: texte, error: texteError } = await useAsyncData('indikatoren-texte', () =>
+  $fetch<{ id: string; text_html: string | null }[]>('/api/bs/indikatoren_texte'),
+)
+
+const textById = computed<Record<string, string>>(() =>
+  Object.fromEntries((texte.value ?? []).map(t => [t.id, t.text_html ?? ''])),
 )
 
 const BASE = '/data/indikatoren'
@@ -42,10 +45,10 @@ useHead({ title: 'Indikatoren – Veranstaltungen im Raum St. Jakob' })
   <div class="container">
     <div class="mt-40 mb-50">
       <h2 class="section-title mb-20">Indikatoren</h2>
-      <p class="lg:text-xl max-w-[900px]">{{ textById['indikatoren.lead'] }}</p>
+      <div class="lg:text-xl max-w-[900px]" v-html="textById['indikatoren.lead']" />
     </div>
 
-    <p v-if="error" class="text-red-700 mb-50">
+    <p v-if="error || texteError" class="text-red-700 mb-50">
       Die Daten für die Indikatoren konnten nicht geladen werden.
     </p>
 
@@ -63,7 +66,7 @@ useHead({ title: 'Indikatoren – Veranstaltungen im Raum St. Jakob' })
           <Charts :data="ind.csv" :content="ind.config as any" />
         </div>
         <div>
-          <p class="lg:text-lg">{{ textById[ind.textId] }}</p>
+          <div class="lg:text-lg" v-html="textById[ind.textId]" />
           <a
               class="button is-sm is-link mt-15"
               :href="ind.rawUrl"
