@@ -58,25 +58,50 @@ const canGoPrev = computed(() => {
   return selectedYear.value > MIN_YEAR
 })
 
-const isHeaderVisible = ref(true)
+const isFilterVisible = ref(true)
 let lastScrollY = 0
 let ticking = false
+let anchorJumping = false
+let anchorJumpTimer: ReturnType<typeof setTimeout> | undefined
+
+function extendAnchorJump(ms: number) {
+  clearTimeout(anchorJumpTimer)
+  anchorJumpTimer = setTimeout(() => { anchorJumping = false }, ms)
+}
 
 function onScroll() {
+  if (anchorJumping) extendAnchorJump(200)
   if (ticking) return
   ticking = true
   window.requestAnimationFrame(() => {
     const currentScrollY = window.scrollY
-    if (currentScrollY <= 0) isHeaderVisible.value = true
-    else if (currentScrollY > lastScrollY && currentScrollY > 300) isHeaderVisible.value = false
-    else if (currentScrollY < lastScrollY) isHeaderVisible.value = true
+    if (anchorJumping) isFilterVisible.value = currentScrollY <= 0
+    else if (currentScrollY <= 0) isFilterVisible.value = true
+    else if (currentScrollY > lastScrollY && currentScrollY > 300) isFilterVisible.value = false
+    else if (currentScrollY < lastScrollY) isFilterVisible.value = true
     lastScrollY = currentScrollY
     ticking = false
   })
 }
 
-onMounted(() => window.addEventListener('scroll', onScroll, { passive: true }))
-onUnmounted(() => window.removeEventListener('scroll', onScroll))
+function onAnchorClick(event: MouseEvent) {
+  const link = (event.target as Element | null)?.closest?.('a[href*="#"]') as HTMLAnchorElement | null
+  if (!link?.hash || link.pathname !== window.location.pathname) return
+  anchorJumping = true
+  extendAnchorJump(1500)
+  isFilterVisible.value = false
+}
+
+onMounted(() => {
+  window.addEventListener('scroll', onScroll, { passive: true })
+  document.addEventListener('click', onAnchorClick, { capture: true })
+})
+
+onUnmounted(() => {
+  window.removeEventListener('scroll', onScroll)
+  document.removeEventListener('click', onAnchorClick, { capture: true })
+  clearTimeout(anchorJumpTimer)
+})
 
 const shiftBy = (direction: -1 | 1) => {
   if (direction === -1 && !canGoPrev.value) return
@@ -87,14 +112,11 @@ const shiftBy = (direction: -1 | 1) => {
 </script>
 
 <template>
-  <div
-      class="sticky-header border-b border-gray-400 bg-white"
-      :class="{ 'sticky-header--hidden': !isHeaderVisible }"
-  >
+  <div class="border-b border-gray-400 bg-white">
     <div class="page-header">
       <div class="flex flex-col items-start gap-10 min-w-0 md:flex-row md:items-center md:flex-nowrap md:gap-30 lg:gap-60">
-        <BSLogo href="https://www.bs.ch" />
-        <a href="https://www.baselland.ch" target="_blank" rel="noopener" aria-label="Logo - Kanton Basel-Landschaft" class="flex items-baseline shrink-0">
+        <BSLogo href="/" :target-blank="false" aria-label="Logo - Kanton Basel-Stadt, zur Startseite" />
+        <a href="/" aria-label="Logo - Kanton Basel-Landschaft, zur Startseite" class="flex items-baseline shrink-0">
           <img
               src="/icons/BL-logo.svg"
               alt="BL Logo"
@@ -116,8 +138,12 @@ const shiftBy = (direction: -1 | 1) => {
         </h1>
       </div>
     </section>
+  </header>
 
-    <section class="bg-green-100 border-t-2 border-green-600">
+  <section
+      class="sticky-filter bg-green-100 border-t-2 border-green-600"
+      :class="{ 'sticky-filter--hidden': !isFilterVisible }"
+  >
       <div class="container py-30 lg:pb-50">
         <div>
           <div class="flex flex-wrap items-center gap-20">
@@ -182,6 +208,5 @@ const shiftBy = (direction: -1 | 1) => {
           </div>
         </div>
       </div>
-    </section>
-  </header>
+  </section>
 </template>
