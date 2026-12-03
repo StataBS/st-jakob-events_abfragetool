@@ -32,7 +32,7 @@ const dataVisualsTailwindReference = {
   name: 'data-visuals-tailwind-reference',
   enforce: 'pre' as const,
   transform(code: string, id: string) {
-    if (!id.includes('data-visuals') || !id.includes('type=style')) return
+    if (!id.includes('type=style') || !code.includes('@apply') || code.includes('@reference')) return
     return { code: `@reference "${tailwindEntry}";\n${code}`, map: null }
   },
 }
