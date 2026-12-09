@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 # CVE-2026-111497: pin patched Node (floating 24-alpine can serve a cached vulnerable build).
-FROM node:26.14.0-alpine AS build
+FROM node:26.15.0-alpine AS build
 
 # Stage 1 — Build the application
 RUN apk add --no-cache git ca-certificates && update-ca-certificates
@@ -25,7 +25,7 @@ RUN --mount=type=secret,id=NUXT_GITHUB_TOKEN \
     bun x nuxi build
 
 # Stage 2 — Run the application
-FROM node:26.14.0-alpine
+FROM node:26.15.0-alpine
 WORKDIR /app
 
 ENV NODE_ENV=production
