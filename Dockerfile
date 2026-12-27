@@ -5,7 +5,7 @@ FROM node:26.15.1-alpine AS build
 # Stage 1 — Build the application
 RUN apk add --no-cache git ca-certificates && update-ca-certificates
 # Bun <1.4.4 bundles the same vulnerable Brotli decoder.
-RUN npm install -g bun@1.4.5
+RUN npm install -g bun@1.5.0
 WORKDIR /app
 ENV NODE_OPTIONS=--max-old-space-size=8192
 
